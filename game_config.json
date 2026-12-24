@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0-mvp",
+  "daily_step_baseline": 5000,
+  "step_earning": {
+    "walk_currency_multiplier": 1.0,
+    "run_currency_multiplier": 1.5,
+    "run_ransom_paydown_multiplier": 2.0,
+    "run_min_speed_kmh": 6.0,
+    "run_min_cadence_spm": 140,
+    "run_free_shake_card_per_km": 1,
+    "walk_encounter_step_threshold": 3000
+  },
+  "blind_box": {
+    "series_regular_count": 6,
+    "series_secret_count": 1,
+    "secret_drop_rate": 0.03,
+    "virtual_box_no_duplicates": true,
+    "pull_cost_steps": 5000,
+    "shake_eliminate_cost_steps": 500,
+    "max_shakes_per_box": 2,
+    "duplicate_convert_evolution_steps": 3000,
+    "friend_trade_shipping_fee_steps": 300
+  },
+  "main_pet_and_evolution": {
+    "daily_unlock_local_time": "00:00",
+    "evolution_thresholds_steps": {
+      "stage_1_accessory": 20000,
+      "stage_2_awakened": 80000
+    },
+    "athletic_branch_min_run_ratio": 0.3
+  },
+  "storage_and_care": {
+    "initial_storage_slots": 3,
+    "storage_expand_cost_per_slot": 8000,
+    "inactive_days_until_dirty_or_sick": 2,
+    "care_cost_range_steps": [
+      1000,
+      2500
+    ]
+  },
+  "stealing_and_ransom": {
+    "steal_prepay_cost_steps": 500,
+    "max_stolen_per_friend": 1,
+    "initial_hostage_slots": 1,
+    "max_hostage_slots": 5,
+    "hostage_slot_unlock_costs": {
+      "slot_2": 5000,
+      "slot_3": 10000,
+      "slot_4": 20000,
+      "slot_5": 35000
+    },
+    "base_ransom_regular_steps": 1500,
+    "base_ransom_secret_steps": 3000,
+    "ransom_cap_steps": 10000,
+    "thief_bounty_share_ratio": 0.2,
+    "system_burn_ratio": 0.8,
+    "jailbreak_consecutive_days": 3,
+    "jailbreak_daily_step_target": 3000
+  },
+  "language": "en"
+}
