@@ -49,7 +49,7 @@ If Charlie wants to code too, visual pieces such as the box-opening animation ar
 | Home backgrounds | 3 | Stage 3 |
 | Evolved looks: two stages, each in a Chill and an Athletic version | Up to 28 | Stage 3 |
 
-- **Choose the seven pets first.** Single-pet pictures exist for the corgi, panda, red panda, shiba and white cat. The other two are still open.
+- **The seven pets:** corgi, panda, red panda, shiba, blue golden British Shorthair and golden retriever, plus the white cat as the secret pet. Only the golden retriever still needs a picture.
 - **Keep pets consistent.** Give Nano Banana the reference picture and that pet’s baby look each time, along with the prompt in `ART_STYLE_GUIDE.md`.
 - **Export square PNGs with transparent backgrounds.** The newest version, Nano Banana 3, [can make backgrounds transparent](https://www.digitaltrends.com/computing/geminis-nano-banana-3-is-here-with-precise-object-edits-image-layers-and-transparent-backgrounds/).
 - **Name files the same way every time**, such as `assets/pets/corgi/baby.png` and `assets/pets/corgi/athletic-2.png`.
@@ -83,7 +83,7 @@ None of these hold up stage 1. The last column says when each one is needed.
 
 - **Stage 1:** an iPhone with Expo Go, and a free Expo account. To open the same project, you and Charlie should join one Expo organization.
 - **Stage 2:** your approval to create a Supabase project for the game.
-- **Stage 3:** more artwork. The product doc calls for seven pets, and we have single-pet pictures of five. Each pet also needs its evolved looks, and the current pictures have white backgrounds that will need removing.
+- **Stage 3:** more artwork. The product doc calls for seven pets, and six have pictures. The golden retriever still needs one, and every pet needs its evolved looks.
 - **Stage 6:** one Apple Developer membership, $99 a year, held by you or Charlie.
 
 ## Limits before stage 6

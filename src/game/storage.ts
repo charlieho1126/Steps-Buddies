@@ -9,7 +9,7 @@ export async function loadGame(): Promise<GameState | null> {
   if (!saved) return null;
   try {
     const state = JSON.parse(saved);
-    return state?.version === 1 ? state : null;
+    return state?.version === 2 ? state : null;
   } catch {
     return null;
   }

@@ -22,7 +22,7 @@ export interface Hostage {
 }
 
 export interface GameState {
-  version: 1;
+  version: 2;
   /** First local day that counts. Steps walked before this day earn nothing. */
   startedOn: string;
   balance: number;

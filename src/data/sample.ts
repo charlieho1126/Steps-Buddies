@@ -7,14 +7,14 @@ import type { SpeciesId } from './species';
 
 export function newGame(now: Date): GameState {
   return {
-    version: 1,
+    version: 2,
     startedOn: dayKey(now),
     balance: 0,
     measured: {},
     test: {},
     pets: [
       { id: 'pet-1', species: 'corgi', growth: { totalSteps: 0, runningSteps: 0 } },
-      { id: 'pet-2', species: 'red-panda', growth: { totalSteps: 6400, runningSteps: 0 } },
+      { id: 'pet-2', species: 'british-shorthair', growth: { totalSteps: 6400, runningSteps: 0 } },
     ],
     mainPetId: 'pet-1',
     hostages: [
@@ -28,7 +28,7 @@ export function newGame(now: Date): GameState {
   };
 }
 
-export const SAMPLE_TRAY: SpeciesId[] = ['corgi', 'red-panda'];
+export const SAMPLE_TRAY: SpeciesId[] = ['corgi', 'british-shorthair', 'red-panda'];
 
 export interface Friend {
   id: string;
@@ -51,13 +51,13 @@ export const SAMPLE_FRIENDS: Friend[] = [
     name: 'Jonas',
     todaySteps: 3067,
     mainPet: { species: 'red-panda', locked: false },
-    homePets: ['shiba'],
+    homePets: ['golden-retriever'],
   },
   {
     id: 'priya',
     name: 'Priya',
     todaySteps: 11590,
-    mainPet: { species: 'corgi', locked: true },
+    mainPet: { species: 'british-shorthair', locked: true },
     homePets: [],
   },
 ];
