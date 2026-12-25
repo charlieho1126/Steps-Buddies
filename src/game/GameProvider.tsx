@@ -4,10 +4,11 @@ import { AppState } from 'react-native';
 import { newGame } from '@/data/sample';
 import { stepSource } from '@/steps';
 import type { StepAccess } from '@/steps/types';
+import { LoadFailed } from '@/ui/LoadFailed';
 
 import { dayKey } from './days';
 import { addTestSteps, applyMeasuredSteps, stepsOn, type GameState } from './state';
-import { loadGame, saveGame } from './storage';
+import { useSavedGame } from './useSavedGame';
 
 interface Game {
   state: GameState;
@@ -19,28 +20,26 @@ interface Game {
   requestStepAccess: () => Promise<void>;
   addSteps: (steps: number) => void;
   reset: () => void;
+  /** Saves online straight away. Never throws; a failed save is retried later. */
+  saveNow: () => Promise<void>;
 }
 
 const GameContext = createContext<Game | null>(null);
 
 const REFRESH_MS = 30_000;
 
-export function GameProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<GameState | null>(null);
+interface GameProviderProps {
+  /** Null when playing without an account. Give each player their own `key`. */
+  userId?: string | null;
+  children: ReactNode;
+}
+
+export function GameProvider({ userId = null, children }: GameProviderProps) {
+  const { state, setState, loadFailed, load, saveNow } = useSavedGame(userId);
   const [today, setToday] = useState(() => dayKey(new Date()));
   const [stepAccess, setStepAccess] = useState<StepAccess | null>(stepSource ? null : 'unavailable');
   const [syncFailed, setSyncFailed] = useState(false);
   const loaded = state !== null;
-
-  useEffect(() => {
-    loadGame()
-      .catch(() => null)
-      .then((saved) => setState(saved ?? newGame(new Date())));
-  }, []);
-
-  useEffect(() => {
-    if (state) saveGame(state).catch((error) => console.warn('Could not save the game', error));
-  }, [state]);
 
   const sync = useCallback(async () => {
     const now = new Date();
@@ -57,7 +56,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       console.warn('Could not read steps', error);
       setSyncFailed(true);
     }
-  }, []);
+  }, [setState]);
 
   // Read steps on open, on return to the app, and regularly while it stays open past midnight.
   useEffect(() => {
@@ -88,12 +87,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const day = dayKey(new Date());
     setToday(day);
     setState((current) => current && addTestSteps(current, day, steps));
-  }, []);
+  }, [setState]);
 
   const reset = useCallback(() => {
     setState(newGame(new Date()));
     sync();
-  }, [sync]);
+  }, [setState, sync]);
 
   const game = useMemo(
     () =>
@@ -105,10 +104,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
         requestStepAccess,
         addSteps,
         reset,
+        saveNow,
       },
-    [state, today, stepAccess, syncFailed, requestStepAccess, addSteps, reset],
+    [state, today, stepAccess, syncFailed, requestStepAccess, addSteps, reset, saveNow],
   );
 
+  if (loadFailed) return <LoadFailed onRetry={load} />;
   return game && <GameContext value={game}>{children}</GameContext>;
 }
 

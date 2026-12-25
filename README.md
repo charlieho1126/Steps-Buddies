@@ -16,7 +16,7 @@ npx expo start
 - **On an iPhone:** install Expo Go from the App Store, sign in to the same Expo account in Expo Go and in the terminal (`npx expo login`), then scan the QR code with the camera. The app asks to count your real steps.
 - **In a browser:** press `w`. Real steps don't work there, so use the "+1,000 Steps" button.
 
-Stage 1 needs no `.env` file. From stage 2, copy `.env.example` to `.env` and fill in the shared Supabase values.
+To sign in and save progress online, copy `.env.example` to `.env`, fill in both Supabase values, and restart `npx expo start`. Without a `.env` file, the app skips sign-in and keeps the game on that device only.
 
 ## Check your changes
 
@@ -39,6 +39,8 @@ npm run typecheck
 | `assets/game_art/`, `assets/reference/` | Original art and the style reference |
 | `src/app/` | The four tabs |
 | `src/game/` | Game rules and saved progress |
+| `src/backend/` | Sign-in and online saves, through Supabase |
+| `supabase/migrations/` | Every database change, in order |
 | `src/steps/` | Where real steps come from |
 | `src/ui/`, `src/data/` | Shared visual pieces, pet list and sample content |
 

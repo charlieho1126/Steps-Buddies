@@ -7,14 +7,17 @@ interface ButtonProps {
   label: string;
   onPress: () => void;
   quiet?: boolean;
+  disabled?: boolean;
 }
 
-export function Button({ label, onPress, quiet = false }: ButtonProps) {
+export function Button({ label, onPress, quiet = false, disabled = false }: ButtonProps) {
   return (
     <Pressable
       role="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.button, quiet && styles.quiet, pressed && styles.pressed]}>
+      disabled={disabled}
+      aria-disabled={disabled}
+      style={({ pressed }) => [styles.button, quiet && styles.quiet, disabled && styles.disabled, pressed && styles.pressed]}>
       <Text variant="label" style={{ color: quiet ? colors.teal : colors.panel }}>
         {label}
       </Text>
@@ -32,5 +35,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   quiet: { backgroundColor: colors.tealSoft },
+  disabled: { opacity: 0.6 },
   pressed: { transform: [{ scale: 0.96 }] },
 });
