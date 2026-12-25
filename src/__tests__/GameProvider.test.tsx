@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Pedometer } from 'expo-sensors';
 
 import WalkScreen from '@/app/(tabs)/index';
+import { AuthProvider } from '@/backend/AuthProvider';
 import { GameProvider } from '@/game/GameProvider';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -28,9 +29,11 @@ const permission = (granted: boolean, canAskAgain = true) =>
 
 const renderWalk = () =>
   render(
-    <GameProvider>
-      <WalkScreen />
-    </GameProvider>,
+    <AuthProvider>
+      <GameProvider>
+        <WalkScreen />
+      </GameProvider>
+    </AuthProvider>,
   );
 
 beforeEach(() => {

@@ -31,6 +31,8 @@
 
 ## 3. Core PostgreSQL Schema (Supabase)
 
+**Built so far:** `supabase/migrations/` is the source of truth. It has `users` (name and invite code) and `game_saves` (each player's whole game as one JSON document). Row Level Security limits players to their own rows. The tables below are the target design. Balances and pets must move out of `game_saves` into server-controlled tables before stealing is built, because players can edit their own save.
+
 ```sql
 -- 1. Users
 CREATE TABLE users (

@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SPECIES } from '@/data/species';
 import { useGame } from '@/game/GameProvider';
+import { AccountPanel } from '@/ui/AccountPanel';
 import { formatSteps } from '@/ui/format';
 import { GrowthBar } from '@/ui/GrowthBar';
 import { Hills } from '@/ui/Hills';
@@ -51,6 +52,7 @@ export default function WalkScreen() {
         )}
         <StepAccessCard />
         <TestTools />
+        <AccountPanel />
       </View>
     </ScrollView>
   );
