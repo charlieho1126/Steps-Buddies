@@ -1,35 +1,45 @@
-# Step Pets — MVP Repository
+# Step Buddies
 
 A friends-only, step-tracking blind box pet collector & playful PvP ("pet-napping") mobile game built to get friends moving together.
 
 **Language:** English-only (V1 MVP)
 
-## Repository Structure
+## Run the app
 
-```text
-step-pets-mvp-en/
-├── README.md                 # Project overview & setup
-├── CLAUDE.md                 # Shared rules for Claude / Google Antigravity
-├── PRD_MVP.md                # Complete MVP Product Requirements Document
-├── TECH_SPEC.md              # Tech stack, Supabase SQL schema & Health API notes
-├── ART_STYLE_GUIDE.md        # 3D art style guide, prompt template & asset list
-├── game_config.json          # Game economy & rule configuration
-├── .env.example              # Environment variable template
-├── .gitignore                # Git ignore rules
-└── assets/
-    ├── game_art/             # 7 custom 3D fluffy cloaked pet art assets
-    └── reference/            # Art style reference sheet
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+npm install
+npx expo start
 ```
 
-## Quick Start for Collaborators
+- **On an iPhone:** install Expo Go from the App Store, sign in to the same Expo account in Expo Go and in the terminal (`npx expo login`), then scan the QR code with the camera. The app asks to count your real steps.
+- **In a browser:** press `w`. Real steps don't work there, so use the "+1,000 Steps" button.
 
-1. **Clone the repo** and open it in **Google Antigravity** (with Claude) or **Claude Code**.
-2. **Setup Environment:**
-   ```bash
-   cp .env.example .env
-   ```
-   Fill in the shared Supabase `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
-3. **Database Setup (One-time):**
-   Run the SQL schema in `TECH_SPEC.md` inside the Supabase SQL Editor.
-4. **Kickoff Prompt for Claude / Antigravity:**
-   > Please read `CLAUDE.md`, `PRD_MVP.md`, `TECH_SPEC.md`, `game_config.json`, and `ART_STYLE_GUIDE.md`. We are building the **English-only** MVP of Step Pets using **Expo (React Native, TypeScript) + Supabase**. Start with Milestone 1: initialize the Expo project, wire up `game_config.json` and `assets/game_art`, build the 4-Tab navigation shell, and include a mock "+1,000 Steps" button for Expo Go testing.
+Stage 1 needs no `.env` file. From stage 2, copy `.env.example` to `.env` and fill in the shared Supabase values.
+
+## Check your changes
+
+```bash
+npm test
+npm run typecheck
+```
+
+## What's where
+
+| Path | What it holds |
+| --- | --- |
+| `BUILD_PLAN.md` | Stages, and who does what |
+| `PRD_MVP.md`, `TECH_SPEC.md` | Game design and technical design |
+| `game_config.json` | Every game number. The app reads this file directly. |
+| `ART_STYLE_GUIDE.md`, `DESIGN.md` | How the pets look, and how the app looks |
+| `CLAUDE.md`, `AGENTS.md` | Rules for AI coding tools |
+| `assets/pets/<pet>/<look>.png` | Pet pictures used in the app. Replace a file to change the picture. |
+| `assets/app/` | App icon and splash picture |
+| `assets/game_art/`, `assets/reference/` | Original art and the style reference |
+| `src/app/` | The four tabs |
+| `src/game/` | Game rules and saved progress |
+| `src/steps/` | Where real steps come from |
+| `src/ui/`, `src/data/` | Shared visual pieces, pet list and sample content |
+
+New pet pictures should be square PNGs with a transparent background and the feet touching the bottom edge.

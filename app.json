@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Step Buddies",
+    "slug": "step-buddies",
+    "version": "0.1.0",
+    "scheme": "stepbuddies",
+    "orientation": "portrait",
+    "icon": "./assets/app/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app/splash.png",
+        "backgroundColor": "#DDD3F6"
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/app/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/app/splash.png",
+          "imageWidth": 220,
+          "backgroundColor": "#DDD3F6"
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Step Buddies counts your steps so you can earn rewards and grow your pets."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
